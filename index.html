@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallumeni — Onde a arte autêntica encontra o agora.</title>
+    <meta name="description" content="Galeria digital de obras de arte físicas e originais, com curadoria criteriosa e autenticidade documentada.">
+    <link rel="icon" type="image/png" sizes="32x32" href="./imagens/favicon-32.png">
+    <link rel="apple-touch-icon" href="./imagens/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Gallumeni — Onde a arte autêntica encontra o agora.">
+    <meta property="og:description" content="Obras originais. Curadoria criteriosa. Experiência segura, elegante e digital.">
+    <meta property="og:image" content="https://www.gallumeni.com.br/imagens/hero-image.png">
+    <meta property="og:url" content="https://www.gallumeni.com.br">
     <!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
     <!-- Fontes: Playfair Display SC (Títulos), Montserrat (Corpo, Botões, Cabeçalhos) e Raleway (Citações) -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700,1,900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Raleway:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -372,17 +380,37 @@
                 A arte está evoluindo. Junte-se à Gallumeni
             </h2>
             <p class="text-misty mb-8 text-lg opacity-90 font-sans font-light">
-                Deixe seu e-mail para receber convites exclusivos, atualizações de lançamento e notícias selecionadas sobre a arte contemporânea.
+                Conte quem você é e deixe seu e-mail para receber convites exclusivos, atualizações de lançamento e notícias selecionadas sobre a arte contemporânea.
             </p>
             
-            <form action="#" method="POST" class="max-w-md mx-auto space-y-4">
-                <input type="email" placeholder="seu.melhor.email@exemplo.com" required
-                       class="w-full px-6 py-3 text-lg rounded-lg border-2 border-smoke focus:border-ice bg-ice text-smoke placeholder-graphite focus:outline-none transition duration-300 font-sans">
-                
-                <button type="submit" class="w-full px-6 py-3 text-lg bg-smoke text-ice font-bold rounded-lg hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.02] font-sans tracking-wide hover:bg-graphite">
+            <form id="waitlist-form" novalidate class="max-w-md mx-auto space-y-4 text-left">
+                <fieldset class="flex flex-wrap justify-center gap-3">
+                    <legend class="sr-only">Seu perfil</legend>
+                    <label class="cursor-pointer"><input type="radio" name="perfil" value="artista" class="peer sr-only" checked><span class="block px-5 py-2 rounded-full border border-misty/60 text-misty text-sm font-sans transition peer-checked:bg-ice peer-checked:text-smoke peer-focus-visible:ring-2 peer-focus-visible:ring-ice">Sou artista</span></label>
+                    <label class="cursor-pointer"><input type="radio" name="perfil" value="curador" class="peer sr-only"><span class="block px-5 py-2 rounded-full border border-misty/60 text-misty text-sm font-sans transition peer-checked:bg-ice peer-checked:text-smoke peer-focus-visible:ring-2 peer-focus-visible:ring-ice">Quero ser curador(a)</span></label>
+                    <label class="cursor-pointer"><input type="radio" name="perfil" value="comprador" class="peer sr-only"><span class="block px-5 py-2 rounded-full border border-misty/60 text-misty text-sm font-sans transition peer-checked:bg-ice peer-checked:text-smoke peer-focus-visible:ring-2 peer-focus-visible:ring-ice">Quero comprar arte</span></label>
+                </fieldset>
+                <div>
+                    <label for="nome" class="sr-only">Nome</label>
+                    <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required maxlength="120"
+                           class="w-full px-6 py-3 text-lg rounded-lg border-2 border-smoke focus:border-ice bg-ice text-smoke placeholder-graphite focus:outline-none transition duration-300 font-sans">
+                </div>
+                <div>
+                    <label for="email" class="sr-only">E-mail</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="seu.melhor.email@exemplo.com" required maxlength="254"
+                           class="w-full px-6 py-3 text-lg rounded-lg border-2 border-smoke focus:border-ice bg-ice text-smoke placeholder-graphite focus:outline-none transition duration-300 font-sans">
+                </div>
+                <!-- Campo-armadilha para robôs: pessoas não veem nem preenchem -->
+                <div class="hidden" aria-hidden="true"><label>Não preencha <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+                <label class="flex items-start gap-3 text-sm text-misty font-sans font-light cursor-pointer">
+                    <input name="aceite" type="checkbox" required class="mt-1 h-4 w-4 shrink-0">
+                    <span>Concordo em guardar meu nome e e-mail para receber o aviso de lançamento e novidades da Gallumeni. Posso pedir a exclusão a qualquer momento.</span>
+                </label>
+                <button id="waitlist-submit" type="submit" class="w-full px-6 py-3 text-lg bg-ice text-smoke font-bold rounded-lg hover:shadow-2xl transition duration-300 ease-in-out transform hover:scale-[1.02] font-sans tracking-wide disabled:opacity-60 disabled:cursor-not-allowed">
                     Quero Acompanhar o Lançamento
                 </button>
-                <p class="text-xs text-misty opacity-75 mt-2 font-sans">Prometemos zero spam e apenas a melhor arte.</p>
+                <p id="waitlist-status" role="status" aria-live="polite" class="text-sm font-sans text-ice min-h-[1.25rem]"></p>
+                <p class="text-xs text-misty opacity-75 font-sans text-center">Prometemos zero spam e apenas a melhor arte.</p>
             </form>
         </div>
     </section>
@@ -485,5 +513,7 @@
             }
         });
     </script>
+    <script src="./config.js"></script>
+    <script src="./waitlist.js" defer></script>
 </body>
 </html>
